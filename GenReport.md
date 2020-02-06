@@ -1,0 +1,38 @@
+# What is GenReport?
+-GenReport is a program written in Bash, that helps users keep track of their daily work notes.  It works by taking input from **you** the user and then taking the input and generating a daily client report.  It takes care of all the repetative typing so you don't have to.
+
+# How does it work?
+-GenReport is a command-line only tool for now, and works like other Linux commands by typing the name of the command in this case `gen-report`.
+
+-GenReport has many options for creating and manipulating your reports.  You can use `gen-report --help` for a full list of command options and their arguments.
+
+-It works by taking in input, then parsing that input into different section of the report template, it then generates a report based on that data and stores it in a Redis database.
+
+# How to use
+## -Creating a basic report:
+`gen-report -n 'Bob Ross' -p '123-456-7890' -e 'some@email.com' -b 'Bob Ross Inc' -h '7.5'` will begin the process of creating a report for the client name `-n` **Bob Ross** whose phone number and email are `-p`**123-456-7890 and `-e` some@email.com** and owns a company called `-b` **Bob Ross Inc**, and finally that there was `-h` **7.5** hours of work done for said client.
+
+## -Adding Work Notes
+After you hit enter on the command above you will be taken to a screen that will let you enter a multi-line note of the work you did.  When you are done hit Ctl-D to save.
+
+## -Adding Side Notes
+Just as adding work notes, you will be prompted with a blank screen for typing in your multi-line side notes and again hit Ctl-D when done to save.
+
+You should be taken back to your main prompt and at this point HOORAY!  You should have a saved report stored in your Redis database.
+
+## -Additional Options:
+* `gen-report -k` - lists all of the stored keys.
+* `gen-report -q` - lists all the reports done today.
+* `gen-report -l [report_key]` - Takes the argument `report_key` and returns a report if that key is found.
+* `gen-report -d [report_key]` - Takes the argument `report_key` and deletes the report associated with that key.
+* `gen-report -t [report_key]` - Takes the argument `report_key` then opens the report for editing in nano text
+editor.
+* `gen-report -x [report_key]` - Takes the argument `report_key` then exports the report associated with that key to `/home/$USER/Documents/Work/Notes/` as a plain text file.
+
+# File Naming
+GenReport uses a file naming convention to keep itself sane, and to keep it manageable to write code for.  When GenReport generates a report, it creates a unique Redis key for that client on that day.  It is a combination of the client's name and the date the report was generated, for example `Bob_Ross_2020-03-05` is a valid GenReport Redis key.
+
+This method was chosen due to Redis's key value storage method.  It's also easy to parse.
+
+# Who is GenReport intended for?
+GenReport is intended for me [@CodeCanna](https://github.com/CodeCanna) to keep his notes in order and organized because he isn't great at that; But he found that his computer is.
