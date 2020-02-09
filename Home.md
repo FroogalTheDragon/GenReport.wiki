@@ -8,6 +8,16 @@
 
 -It works by taking in input, then parsing that input into different section of the report template, it then generates a report based on that data and stores it in a Redis database.
 
+# How to Install GenReport
+- Installing GenReport is easy, simply download GenReport from GitHub or clone it to your machine.
+- Open a Terminal and type `cd ~/path/to/download/GenReport` and hit [Enter].
+- Next type `sudo ./install.sh` and thats it, GenReport should be installed and ready to go!
+
+# How to Uninstall GenReport
+- Uninstalling GenReport is just as easy as installing it.
+- Open up a Terminal and type `cd path/to/download/GenReport` (Note if you don't have the download anymore that's okay, simply re-download it; all you need it install.sh)
+- Type `sudo ./install.sh --uninstall`
+
 # How to use
 ## -Creating a basic report:
 `gen-report -n 'Bob Ross' -p '123-456-7890' -e 'some@email.com' -b 'Bob Ross Inc' -h '7.5'` will begin the process of creating a report for the client name `-n` **Bob Ross** whose phone number and email are `-p`**123-456-7890 and `-e` some@email.com** and owns a company called `-b` **Bob Ross Inc**, and finally that there was `-h` **7.5** hours of work done for said client.
