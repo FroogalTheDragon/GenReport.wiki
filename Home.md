@@ -39,7 +39,7 @@ You should be taken back to your main prompt and at this point HOORAY!  You shou
 * `gen-report -d [report_key]` - Takes the argument `report_key` and deletes the report associated with that key.
 * `gen-report -t [report_key]` - Takes the argument `report_key` then opens the report for editing in nano text
 editor.
-* `gen-report -x [report_key]` - Takes the argument `report_key` then exports the report associated with that key to `/home/$USER/Documents/Work/Notes/` as a plain text file.
+* `gen-report -x [report_key]` - Takes the argument `report_key` then exports the report associated with that key to `/home/$USER/Documents/Notes/` as a plain text file.
 
 # File Naming
 GenReport uses a file naming convention to keep itself sane, and to keep it manageable to write code for.  When GenReport generates a report, it creates a unique Redis key for that client on that day.  It is a combination of the client's name and the date the report was generated, for example `Bob_Ross_2020-03-05` is a valid GenReport Redis key.
