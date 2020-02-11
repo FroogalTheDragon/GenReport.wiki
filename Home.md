@@ -31,6 +31,8 @@ Just as adding work notes, you will be prompted with a blank screen for typing i
 You should be taken back to your main prompt and at this point HOORAY!  You should have a saved report stored in your Redis database.
 
 ## -Additional Options:
+* `gen-report --help` - Displays the help text.
+* `gen-report --test` - Runs a series of tests designed to ensure correct functionality.
 * `gen-report -k` - lists all of the stored keys.
 * `gen-report -q` - lists all the reports done today.
 * `gen-report -l [report_key]` - Takes the argument `report_key` and returns a report if that key is found.
