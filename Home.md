@@ -62,8 +62,8 @@ All of the fields below with **Required** are options that are required to actua
 editor.
 * `gen-report -x [report_key]` - Takes the argument `report_key` then exports the report associated with that key to `/home/$USER/Documents/Notes/` as a plain text file.
 
-# File Naming
-GenReport uses a file naming convention to keep itself sane, and to keep it manageable to write code for.  When GenReport generates a report, it creates a unique Redis key for that client on that day.  It is a combination of the client's name and the date the report was generated, for example `Bob_Ross_2020-03-05` is a valid GenReport Redis key.
+# Redis Key Generation
+GenReport uses a Redis key naming scheme to keep itself sane, and to keep it manageable to write code for.  When GenReport generates a report, it creates a unique Redis key for that client on that day.  It is a combination of the client's name and the date the report was generated, for example `Bob_Ross_2020-03-05` is a valid GenReport Redis key.
 
 This method was chosen due to Redis's key value storage method.  It's also easy to parse.
 
