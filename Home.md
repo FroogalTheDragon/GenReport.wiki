@@ -26,8 +26,13 @@
 **NOTE: Don't worry about your reports if you need to re-install GenReport, they are still kept safe in your Redis database!  However any exported reports will be deleted.**
 
 # How to use
+
+## -Main Report Fields:
+These are the flags that gather the data needed to generate your report.  These are all required options when generating a report.  If you use one, you have to fill them all in or you will get an error message.
+For example `gen-report -n 'Bob Ross'` only gives the `-n` option, which will give you `You cannot leave Client Phone field empty...`. This is done as a safety measure so you are forced to go through each field to ensure the cleanliness of the database.
+
 ## -Creating a basic report:
-`gen-report -n 'Bob Ross' -p '123-456-7890' -e 'some@email.com' -b 'Bob Ross Inc' -h '7.5'` will begin the process of creating a report for the client name `-n` **Bob Ross** whose phone number and email are `-p`**123-456-7890 and `-e` some@email.com** and owns a company called `-b` **Bob Ross Inc**, and finally that there was `-h` **7.5** hours of work done for said client.
+`gen-report -n 'Bob Ross' -p '123-456-7890' -e 'some@email.com' -b 'Bob Ross Inc' -h '7.5'` will begin the process of creating a report for the client name `-n` **Bob Ross** whose phone number and email are `-p`**123-456-7890** and `-e` **some@email.com** and owns a company called `-b` **Bob Ross Inc**, and finally that there was `-h` **7.5** hours of work done for said client.
 
 ## -Adding Work Notes
 After you hit enter on the command above you will be taken to a screen that will let you enter a multi-line note of the work you did.  When you are done hit Ctl-D to save.
@@ -36,6 +41,15 @@ After you hit enter on the command above you will be taken to a screen that will
 Just as adding work notes, you will be prompted with a blank screen for typing in your multi-line side notes and again hit Ctl-D when done to save.
 
 You should be taken back to your main prompt and at this point HOORAY!  You should have a saved report stored in your Redis database.
+
+All of the fields below with **Required** are options that are required to actually generate a report.
+
+## Main Options:
+* `-n [client_name]` - **Required** - Takes the `client_name` and cannot be empty...
+* `-p [client_phone]` - **Required** - Gets the `client_phone` and cannot be empty..
+* `-e [client_email]` - **Required** - This grabs the `client_email`, and cannot be empty.
+* `-b [client_business]` - **Required** - This gets the `client_business` name, and cannot be empty.
+* `-h [client_hours]` - **Required** - You input the amount of `client_hours` you worked to this option, this cannot be empty.
 
 ## -Additional Options:
 * `gen-report --help` - Displays the help text.
