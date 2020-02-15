@@ -15,8 +15,15 @@
 
 # How to Uninstall GenReport
 - Uninstalling GenReport is just as easy as installing it.
-- Open up a Terminal and type `cd path/to/download/GenReport` (Note if you don't have the download anymore that's okay, simply re-download it; all you need it install.sh)
+- Open up a Terminal and type `cd path/to/download/GenReport` (Note if you don't have the download anymore that's okay, simply re-download it; all you need is install.sh)
 - Type `sudo ./install.sh --uninstall`
+
+# How to Re-install GenReport
+- The installer of GenReport features a "re-install" feature
+- If you need to quickly re-install GenReport for any reason simply open up a Terminal and type `cd path/to/download/GenReport` (Note if you don't have the download anymore that's okay, simply re-download it; all you need is install.sh)
+- Then type `sudo ./install.sh --reinstall` and just like that GenReport is re-installed!
+
+**NOTE: Don't worry about your reports if you need to re-install GenReport, they are still kept safe in your Redis database!  However any exported reports will be deleted.**
 
 # How to use
 ## -Creating a basic report:
