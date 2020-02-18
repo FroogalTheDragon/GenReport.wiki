@@ -19,7 +19,7 @@
 - Type `sudo ./install.sh --uninstall`
 
 # How to Re-install GenReport
-- The installer of GenReport features a "re-install" feature
+- The installer of GenReport features a "re-install" option
 - If you need to quickly re-install GenReport for any reason simply open up a Terminal and type `cd path/to/download/GenReport` (Note if you don't have the download anymore that's okay, simply re-download it; all you need is install.sh)
 - Then type `sudo ./install.sh --reinstall` and just like that GenReport is re-installed!
 
